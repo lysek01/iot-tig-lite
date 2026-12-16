@@ -93,8 +93,10 @@ equals "chart query: mean(*) with text fields" \
   "$(dsq 'SELECT mean(*) FROM /.*/ WHERE "topic" =~ /^t\/json$/ AND $timeFilter GROUP BY time($__interval) fill(none)' | jqc -r '[.results.A.frames[].schema.name] | length > 3')" "true"
 equals "table query: one row per topic" \
   "$(dsq 'SELECT last(*) FROM /.*/ WHERE "topic" =~ /^t\//  AND $timeFilter GROUP BY "topic"' table | jqc -r '.results.A.frames[0].data.values[0] | length')" "7"
-echo "  (waiting for system metrics)"; sleep 35
-equals "system metrics present"   "$(influxq iot iot iot 'SHOW MEASUREMENTS' | jqc -c '[.results[0].series[0].values[][0]] | (index("cpu") != null and index("mem") != null and index("disk") != null and index("influxdb_size") != null)')" "true"
+sysmetrics() { influxq iot iot iot 'SHOW MEASUREMENTS' | jqc -c '[.results[0].series[0].values[][0]] | (index("cpu") != null and index("mem") != null and index("disk") != null and index("influxdb_size") != null)'; }
+echo "  (waiting for system metrics, up to 120 s)"   # filecount runs every 60 s, aligned to the minute
+for _ in $(seq 24); do [ "$(sysmetrics)" = true ] && break; sleep 5; done
+equals "system metrics present"   "$(sysmetrics)" "true"
 check  "no errors in logs"        bash -c "! docker logs $NAME 2>&1 | grep -E 'E!|ERROR|panic|lvl=eror|level=error'"
 echo "  --- warnings/errors in log ---"; docker logs $NAME 2>&1 | grep -E 'E!|W!|ERROR|WARN|level=(warn|error)' | head -15
 
