@@ -133,7 +133,7 @@ check  "healthcheck ok"           x healthcheck
 
 # ---------------------------------------------------------------------
 echo "== 4. topic tags, time from the message, HTTP input, influx client"
-start 'MQTT_TOPIC_TAGS=_/_/_/node/meas' MQTT_TIME_FIELD=timestamp HTTP_ENABLED=true HTTP_USERNAME=dev HTTP_PASSWORD=pw || exit 1
+start INFLUXDB_RETENTION=INF 'MQTT_TOPIC_TAGS=_/_/_/node/meas' MQTT_TIME_FIELD=timestamp HTTP_ENABLED=true HTTP_USERNAME=dev HTTP_PASSWORD=pw || exit 1
 post() { # post <user:pass> <topic or -> <body> -> HTTP status code
   local h=(); [ "$2" != - ] && h=(-H "Topic: $2")
   x curl -s -o /dev/null -w '%{http_code}' -u "$1" "${h[@]}" -d "$3" http://127.0.0.1:8080/data
