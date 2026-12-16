@@ -230,6 +230,7 @@ Use the `INFLUXDB_ADMIN_*` account for server-wide commands (`SHOW DATABASES`, `
 
 ## Changelog
 
+- **0.2.1** – Grafana 13.2.8 (fixes CVE-2026-81841, CVE-2026-13720, CVE-2026-13719).
 - **0.2.0** – HTTP input (`HTTP_ENABLED`), `MQTT_TOPIC_TAGS` (topic levels as tags),
   `MQTT_TIME_FIELD` (time of the record from the message), InfluxDB command-line client `influx`.
 - **0.1.0** – first release.

@@ -5,12 +5,12 @@
 # Build (multi-arch):
 #   docker buildx build --platform linux/amd64,linux/arm64,linux/arm/v7 -t lysek01/iot-tig-lite .
 
-ARG IOT_TIG_LITE_VERSION=0.2.0
+ARG IOT_TIG_LITE_VERSION=0.2.1
 ARG ALPINE_VERSION=3.24
 ARG GO_VERSION=1.27
 ARG TELEGRAF_VERSION=1.40.1
 ARG INFLUXDB_VERSION=1.8.10
-ARG GRAFANA_VERSION=13.2.2
+ARG GRAFANA_VERSION=13.2.8
 
 # ---------------------------------------------------------------------
 # Telegraf – custom build with only the plugins this image needs.
